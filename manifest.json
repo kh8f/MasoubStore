@@ -1,0 +1,50 @@
+{
+  "name": "معصوب ستور | MASOUB STORE",
+  "short_name": "معصوب",
+  "description": "اشتراكات رقمية رسمية بتسليم فوري وضمان ذهبي — برق TV، يوتيوب بريميوم، Gemini Plus، يوزرات نادرة وبطاقات NFC.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#09090a",
+  "theme_color": "#09090a",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["shopping", "business", "entertainment"],
+  "icons": [
+    {
+      "src": "favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "المنتجات | Products",
+      "short_name": "المنتجات",
+      "url": "/#shop",
+      "icons": [{ "src": "favicon-48.png", "sizes": "48x48", "type": "image/png" }]
+    },
+    {
+      "name": "طلباتي | My orders",
+      "short_name": "طلباتي",
+      "url": "/?panel=orders",
+      "icons": [{ "src": "favicon-48.png", "sizes": "48x48", "type": "image/png" }]
+    }
+  ]
+}

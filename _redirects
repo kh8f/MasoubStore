@@ -1,0 +1,5 @@
+# MaSoub Store — SPA-style fallback (existing static files always win)
+/admin        /admin.html   200
+/admin/       /admin.html   200
+/admin.html   /admin.html   200
+/*            /index.html   200
