@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+
+[functions]
+  # لا يحتاج Functions للمشروع هذا (Zero-Build Static)
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
