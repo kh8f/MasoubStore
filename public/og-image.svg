@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="معصوب ستور | MASOUB STORE — اشتراكات رقمية رسمية بتسليم فوري وضمان ذهبي">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#09090a"/>
+      <stop offset=".55" stop-color="#0e0b0d"/>
+      <stop offset="1" stop-color="#16070b"/>
+    </linearGradient>
+    <radialGradient id="redGlow" cx=".18" cy=".2" r=".62">
+      <stop offset="0" stop-color="#ff0f2b" stop-opacity=".42"/>
+      <stop offset=".5" stop-color="#ff0f2b" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ff0f2b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx=".86" cy=".78" r=".55">
+      <stop offset="0" stop-color="#f2c14e" stop-opacity=".28"/>
+      <stop offset=".55" stop-color="#f2c14e" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#f2c14e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a8700a"/>
+      <stop offset=".45" stop-color="#f2c14e"/>
+      <stop offset="1" stop-color="#ffdf8a"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d5e"/>
+      <stop offset="1" stop-color="#ff0f2b"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".075"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".025"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="logoClip"><rect x="86" y="70" width="132" height="132" rx="34"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="205" cy="150" r="380" fill="url(#redGlow)"/>
+  <circle cx="1040" cy="500" r="360" fill="url(#goldGlow)"/>
+  <ellipse cx="640" cy="655" rx="700" ry="120" fill="#ff0f2b" opacity=".12" filter="url(#soft)"/>
+
+  <rect x="1.5" y="1.5" width="1197" height="627" rx="28" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3"/>
+
+  <!-- Brand lockup -->
+  <g>
+    <rect x="80" y="64" width="144" height="144" rx="40" fill="#141416" stroke="url(#gold)" stroke-width="2.5"/>
+    <image href="icon-512.png" x="86" y="70" width="132" height="132" clip-path="url(#logoClip)" preserveAspectRatio="xMidYMid slice"/>
+    <text x="252" y="118" font-family="'Plus Jakarta Sans','Tajawal',sans-serif" font-size="46" font-weight="800" letter-spacing="2" fill="#f4f4f7"> MASOUB <tspan fill="url(#gold)">STORE</tspan></text>
+    <text x="252" y="166" font-family="'IBM Plex Sans Arabic','Tajawal',sans-serif" font-size="34" font-weight="700" fill="#ff4d5e">معصوب ستور</text>
+    <text x="252" y="194" font-family="'Plus Jakarta Sans',sans-serif" font-size="17" font-weight="600" letter-spacing="4" fill="#a6a6ad">DIGITAL SUBSCRIPTIONS · KSA</text>
+  </g>
+
+  <!-- Headline -->
+  <g text-anchor="middle">
+    <text x="600" y="304" font-family="'IBM Plex Sans Arabic','Tajawal',sans-serif" font-size="66" font-weight="700" fill="#f4f4f7" direction="rtl">كل اشتراكاتك الرقمية</text>
+    <text x="600" y="382" font-family="'IBM Plex Sans Arabic','Tajawal',sans-serif" font-size="66" font-weight="700" fill="url(#gold)" direction="rtl">في مكان واحد</text>
+  </g>
+  <text x="600" y="432" text-anchor="middle" font-family="'Tajawal','IBM Plex Sans Arabic',sans-serif" font-size="24" fill="#b9b9c2" direction="rtl">برق TV · يوتيوب بريميوم · Gemini Plus · يوزرات نادرة · بطاقات NFC · MASOUB AI</text>
+
+  <!-- Trust pills -->
+  <g font-family="'IBM Plex Sans Arabic','Tajawal',sans-serif" font-size="21" font-weight="600">
+    <g transform="translate(250 486)">
+      <rect width="212" height="52" rx="26" fill="url(#card)" stroke="#ff0f2b" stroke-opacity=".45"/>
+      <circle cx="28" cy="26" r="7" fill="url(#red)"/>
+      <text x="123" y="34" text-anchor="middle" fill="#f4f4f7">تسليم فوري 24/7</text>
+    </g>
+    <g transform="translate(480 486)">
+      <rect width="200" height="52" rx="26" fill="url(#card)" stroke="#f2c14e" stroke-opacity=".45"/>
+      <circle cx="28" cy="26" r="7" fill="url(#gold)"/>
+      <text x="117" y="34" text-anchor="middle" fill="#f4f4f7">اشتراكات رسمية</text>
+    </g>
+    <g transform="translate(700 486)">
+      <rect width="176" height="52" rx="26" fill="url(#card)" stroke="#f2c14e" stroke-opacity=".45"/>
+      <circle cx="28" cy="26" r="7" fill="url(#gold)"/>
+      <text x="105" y="34" text-anchor="middle" fill="#f4f4f7">ضمان ذهبي</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <line x1="80" y1="570" x2="1120" y2="570" stroke="#ffffff" stroke-opacity=".09"/>
+  <text x="80" y="603" font-family="'JetBrains Mono',monospace" font-size="19" font-weight="700" fill="#f2c14e">masoubstore.netlify.app</text>
+  <text x="1120" y="603" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="19" fill="#8d8d96" direction="rtl">واتساب 0578166461</text>
+</svg>
