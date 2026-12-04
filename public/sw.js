@@ -3,7 +3,7 @@
    Strategy: precache the app shell, cache-first for same-origin assets,
    network-first for navigations with an offline fallback to index.html.
    ========================================================================== */
-const VERSION = 'msb-v1.0.1';
+const VERSION = 'msb-v2.0.0';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 
@@ -78,19 +78,20 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Same-origin assets: cache-first with a quiet background refresh.
+  // Same-origin assets: network-first so a new deploy is visible immediately;
+  // fall back to cache only when offline. (Cache-first here caused visitors to
+  // keep seeing stale CSS/JS after every update.)
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(req).then(cached => {
-        const network = fetch(req).then(res => {
+      fetch(req)
+        .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
             caches.open(RUNTIME).then(c => c.put(req, copy)).catch(() => {});
           }
           return res;
-        }).catch(() => cached);
-        return cached || network;
-      })
+        })
+        .catch(() => caches.match(req).then(cached => cached || Response.error()))
     );
     return;
   }

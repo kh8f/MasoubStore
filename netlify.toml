@@ -1,5 +1,7 @@
 [build]
-  publish = "."
+  # Netlify builds/upload from the public/ folder, which mirrors the full site.
+  # This keeps the site working even when the UI build command targets public/index.html.
+  publish = "public"
 
 [functions]
   # لا يحتاج Functions للمشروع هذا (Zero-Build Static)
