@@ -37,7 +37,7 @@ const TAB_TITLES = {
 
 const ARTWORKS = [
   ['barqtv', 'Barq TV'], ['barqbox', 'Barq BOX'], ['youtube', 'YouTube'], ['gemini', 'Gemini AI'],
-  ['tiktok', 'TikTok'], ['aibot', 'MASOUB AI'], ['nfc', 'NFC'], ['default', 'Generic']
+  ['tiktok', 'TikTok'], ['aibot', 'MASOUB AI'], ['default', 'Generic']
 ];
 
 const BADGE_PRESETS = [

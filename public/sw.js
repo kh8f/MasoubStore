@@ -3,7 +3,7 @@
    Strategy: precache the app shell, network-first for same-origin assets,
    network-first for navigations with an offline fallback to index.html.
    ========================================================================== */
-const VERSION = 'msb-v3.0.0';
+const VERSION = 'msb-v3.2.0';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 

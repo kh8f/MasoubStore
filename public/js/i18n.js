@@ -6,7 +6,7 @@ import { CURRENCIES } from './data.js';
 export const DICT = {
   ar: {
     langName: 'العربية', switchLang: 'English', dir: 'rtl',
-    metaDesc: 'معصوب ستور — اشتراكات رقمية رسمية بتسليم فوري وضمان ذهبي. برق TV، يوتيوب بريميوم، Gemini Plus، يوزرات نادرة وبطاقات NFC.',
+    metaDesc: 'معصوب ستور (معصوبستور – MASOUB STORE) متجر إلكتروني سعودي للاشتراكات الرقمية الرسمية بتسليم فوري وضمان: يوتيوب بريميوم، برق TV و IPTV، Gemini Plus، يوزرات تيك توك، MASOUB AI، MASOUB BOT وكانفا برو.',
     customers: 'عميل', ratingLabel: 'تقييم', supportLabel: 'دعم', supportShort: 'الدعم الفني',
     digitalNote: 'جميع المنتجات رقمية وتُسلّم عبر واتساب. لا توجد عناوين أو شركات شحن.',
     supportMessage: 'السلام عليكم معصوب ستور، عندي استفسار بخصوص...',
@@ -91,7 +91,7 @@ export const DICT = {
   },
   en: {
     langName: 'English', switchLang: 'العربية', dir: 'ltr',
-    metaDesc: 'MASOUB STORE — official digital subscriptions with instant delivery and a gold warranty. Barq TV, YouTube Premium, Gemini Plus, rare usernames and NFC cards.',
+    metaDesc: 'MASOUB STORE (MASOUBSTORE) is a Saudi online store for official digital subscriptions with instant delivery and a gold warranty: YouTube Premium, Barq TV & IPTV, Gemini Plus, TikTok usernames, MASOUB AI, MASOUB BOT and Canva Pro.',
     customers: 'customers', ratingLabel: 'rating', supportLabel: 'support', supportShort: 'Support',
     digitalNote: 'All products are digital and delivered over WhatsApp. No addresses or shipping carriers.',
     supportMessage: 'Hello MASOUB STORE, I have an inquiry / I need technical support regarding...',
@@ -248,13 +248,14 @@ export function pick(obj) {
   if (typeof obj === 'string') return obj;
   return obj[activeLang] ?? obj.ar ?? obj.en ?? '';
 }
-export function formatMoney(amount, currencyCode = 'SAR') {
+export function formatMoney(amount, currencyCode = 'SAR', decimalsOverride) {
   const c = CURRENCIES[currencyCode] || CURRENCIES.SAR;
   const n = Number(amount);
   if (!Number.isFinite(n) || n <= 0) return (activeLang === 'ar' ? '0 ' + c.ar : '0 ' + c.en);
   const converted = n * c.rate;
+  const decimals = Number.isInteger(decimalsOverride) ? decimalsOverride : c.decimals;
   const num = converted.toLocaleString(activeLang === 'ar' ? 'ar-SA' : 'en-US', {
-    minimumFractionDigits: 0, maximumFractionDigits: c.decimals
+    minimumFractionDigits: 0, maximumFractionDigits: decimals
   });
   return activeLang === 'ar' ? `${num} ${c.ar}` : `${num} ${c.en}`;
 }

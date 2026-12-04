@@ -1,12 +1,56 @@
 [build]
   # Zero-build static site. Netlify uploads the complete publish folder.
-  # The optional UI build command rewrites public/index.html, so keep this path.
   publish = "public"
 
 [functions]
   # No serverless functions needed (zero-build static).
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# NOTE: the old catch-all "/* -> /index.html 200" redirect was removed on purpose.
+# It made every unknown URL return the homepage with HTTP 200 (a "soft 404"),
+# which hurts Google indexing. Real files are served directly and unknown paths
+# now get a proper 404 page.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Keep the admin out of search results at the HTTP level too.
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# HTML should always be revalidated so new content is seen by crawlers.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Long cache for fingerprinted-ish static assets.
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

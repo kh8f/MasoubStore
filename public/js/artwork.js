@@ -249,31 +249,6 @@ function svg(kind, label) {
       ${spark(id, 650, 160, 1, C.green)}`;
       break;
     }
-    case 'nfc': {
-      body = `
-      <g filter="url(#shadow${id})" transform="translate(400 300) rotate(-8)">
-        <rect x="-245" y="-150" width="490" height="300" rx="26" fill="#111114" stroke="#2a2a30" stroke-width="2"/>
-        <rect x="-245" y="-150" width="490" height="300" rx="26" fill="url(#dots${id})" opacity=".6"/>
-        <rect x="-245" y="-150" width="490" height="80" rx="26" fill="url(#red${id})" opacity=".85"/>
-        <text x="-214" y="-98" font-family="Arial Black, Arial" font-size="22" font-weight="900" letter-spacing="4" fill="#fff">MASOUB</text>
-        <text x="214" y="-98" text-anchor="end" font-family="Arial" font-size="13" letter-spacing="2" fill="#fff" opacity=".85">NFC • SMART</text>
-        <g transform="translate(-160 40)">
-          <rect x="-42" y="-34" width="84" height="68" rx="12" fill="url(#gold${id})" opacity=".9"/>
-          <path d="M-42-10h84M-42 12h84M-14-34v68M14-34v68" stroke="#4a3406" stroke-width="1.4" opacity=".5"/>
-        </g>
-        <text x="0" y="34" font-family="Arial" font-size="15" letter-spacing="3" fill="${C.dim}">TAP TO CONNECT</text>
-        <text x="-18" y="72" font-family="Arial Black, Arial" font-size="26" font-weight="900" fill="#fff">NTAG213 / 215</text>
-        <g transform="translate(150 40)" fill="none" stroke="url(#gold${id})" stroke-width="3" stroke-linecap="round">
-          <path d="M-30-24a48 48 0 0 1 0 48" opacity=".35"/>
-          <path d="M-10-36a72 72 0 0 1 0 72" opacity=".55"/>
-          <path d="M10-48a96 96 0 0 1 0 96" opacity=".8"/>
-        </g>
-      </g>
-      ${chromeLabel(id, 60, 520, 170, 'GOOGLE REVIEWS', C.gold)}
-      ${chromeLabel(id, 608, 520, 132, 'CUSTOM', C.soft)}
-      ${spark(id, 660, 155, 1)}`;
-      break;
-    }
     default: {
       body = `
       <g filter="url(#shadow${id})" transform="translate(400 285)">

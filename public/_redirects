@@ -1,5 +1,5 @@
-# MaSoub Store — SPA-style fallback (existing static files always win)
+# MaSoub Store — admin shortcuts only.
+# No catch-all fallback: unknown URLs must return a real 404 (no soft 404s).
 /admin        /admin.html   200
 /admin/       /admin.html   200
 /admin.html   /admin.html   200
-/*            /index.html   200

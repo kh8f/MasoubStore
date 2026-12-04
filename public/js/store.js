@@ -87,8 +87,9 @@ function defaultVariant(p) {
 }
 function minPrice(p) {
   const vs = availableVariants(p);
-  if (!vs.length) return Math.min(...variantsOf(p).map(v => num(v.price)));
-  return Math.min(...vs.map(v => num(v.price)));
+  const pool = vs.length ? vs : variantsOf(p);
+  const paid = pool.filter(v => num(v.price) > 0);
+  return Math.min(...(paid.length ? paid : pool).map(v => num(v.price)));
 }
 function maxOld(p) {
   const vs = variantsOf(p);
@@ -119,19 +120,19 @@ function monthlyOf(v) {
 }
 function bestVariantId(p) {
   const av = availableVariants(p);
-  if (!av.length) return null;
   const paid = av.filter(v => num(v.price) > 0);
-  const pool = paid.length ? paid : av;
-  let best = pool[0], bestMonthly = Infinity, bestSave = -1;
-  pool.forEach(v => {
+  // A single package has nothing to compare against — no "best value" badge.
+  if (paid.length <= 1) return null;
+  let best = null, bestMonthly = Infinity, bestPrice = Infinity;
+  paid.forEach(v => {
     const monthly = monthlyOf(v) || num(v.price);
-    if (monthly < bestMonthly) { bestMonthly = monthly; best = v; }
+    if (monthly < bestMonthly - 0.01 || (Math.abs(monthly - bestMonthly) <= 0.01 && num(v.price) < bestPrice)) {
+      bestMonthly = monthly;
+      bestPrice = num(v.price);
+      best = v;
+    }
   });
-  if (pool.length === 1) {
-    bestSave = num(pool[0].old) - num(pool[0].price);
-    if (bestSave <= 0) return best.id;
-  }
-  return best.id;
+  return best ? best.id : null;
 }
 function categoryName(catId) {
   const c = categories().find(x => x.id === catId);
@@ -142,6 +143,7 @@ function currencySymbol() {
   return state.lang === 'ar' ? c.ar : c.en;
 }
 function money(amount) { return formatMoney(num(amount), state.currency); }
+function moneyExact(amount) { return formatMoney(num(amount), state.currency, 2); }
 function priceText(v) { return num(v.price) <= 0 ? `${t('free')} (0 ${currencySymbol()})` : money(v.price); }
 function safeImg(p) { return p.img ? SecurityService.safeImageUrl(p.img) : ''; }
 function productThumb(p, v) {
@@ -276,8 +278,8 @@ function applyLanguage(lang) {
   });
   const s = settings();
   document.title = state.lang === 'ar'
-    ? `${pick(s.name)} | MASOUB STORE — متجر الاشتراكات الرقمية`
-    : `${pick(s.name)} | MASOUB STORE — Digital Subscriptions`;
+    ? 'معصوب ستور MASOUB STORE | اشتراكات يوتيوب وبرق TV وتيك توك'
+    : 'MASOUB STORE | YouTube Premium, Barq TV & TikTok Subscriptions';
   const desc = document.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute('content', t('metaDesc'));
   const search = $('#search-input');
@@ -360,7 +362,7 @@ function renderChrome() {
   if (marquee) {
     const items = [
       ['<b>BARQ TV</b>', '4K ULTRA HD'], ['<b>YOUTUBE PREMIUM</b>', 'NO ADS'], ['<b>GEMINI AI</b>', 'GOOGLE AI PLUS'],
-      ['<b>MASOUB AI</b>', 'WHATSAPP CRM'], ['<b>NFC</b>', 'SMART CARDS'], ['<b>TIKTOK</b>', 'RARE HANDLES'],
+      ['<b>MASOUB AI</b>', 'WHATSAPP CRM'], ['<b>MASOUB BOT</b>', 'AUTOMATION'], ['<b>CANVA PRO</b>', 'DESIGN SUITE'],
       ['<b>INSTANT</b>', 'DELIVERY 24/7']
     ];
     const chunk = items.map(([a, b]) => `<span>${a} <i>◆</i> ${b}</span>`).join('');
@@ -447,13 +449,15 @@ function productCard(p, index) {
   const sold = isSoldOut(p);
   const v = defaultVariant(p);
   const variants = variantsOf(p);
+  const av = availableVariants(p);
+  const cheapest = !sold && av.length ? av.reduce((a, b) => num(b.price) < num(a.price) ? b : a) : null;
   const badgeItems = badgeList(p, sold ? null : v).slice(0, 3);
-  const discount = !sold && v ? discountPct(v) : 0;
+  const discount = cheapest ? discountPct(cheapest) : 0;
   const isWish = state.wishlist.includes(p.id);
-  const price = sold ? Math.min(...variants.map(x => num(x.price))) : minPrice(p);
-  const old = sold ? 0 : Math.max(0, ...availableVariants(p).map(x => num(x.old)));
+  const price = sold ? Math.min(...variants.map(x => num(x.price))) : num(cheapest?.price);
+  const old = sold || !cheapest ? 0 : num(cheapest.old);
   const hasFree = variants.some(x => num(x.price) === 0 && isVariantAvailable(p, x));
-  const monthly = !sold && v && monthlyOf(v) > 0 ? monthlyOf(v) : 0;
+  const monthly = cheapest && monthlyOf(cheapest) > 0 ? monthlyOf(cheapest) : 0;
   const thumb = productThumb(p, p.art === 'tiktok' ? (availableVariants(p)[0] || variants[0]) : undefined);
 
   let cta = '';
@@ -487,7 +491,7 @@ function productCard(p, index) {
           ${discount ? `<span class="discount-pill">-${discount}%</span>` : ''}
         </div>
         ${hasFree && price > 0 ? `<div class="savings-line"><svg class="ic" style="width:.9em;height:.9em"><use href="#i-gift"/></svg>${esc(t('freeTrialPill'))} • 0 ${esc(currencySymbol())}</div>` : ''}
-        ${monthly ? `<div class="savings-line" style="color:var(--muted)">${esc(t('monthlyEq', { x: money(monthly) }))}</div>` : ''}
+        ${monthly ? `<div class="savings-line" style="color:var(--muted)">${esc(t('monthlyEq', { x: moneyExact(monthly) }))}</div>` : ''}
         <div class="product-cta">${cta}</div>
       </div>
     </div>
@@ -914,7 +918,7 @@ function renderProductModal(p, variantId) {
         <thead><tr><th></th>${compareVariants.map(x => `<th class="${x.id === bestId ? 'best' : ''}">${esc(pick(x.label))}${x.id === bestId ? ' ★' : ''}</th>`).join('')}</tr></thead>
         <tbody>
           <tr><td>${esc(t('price'))}</td>${compareVariants.map(x => `<td class="${x.id === bestId ? 'best' : ''}">${esc(num(x.price) === 0 ? t('free') : money(x.price))}</td>`).join('')}</tr>
-          <tr><td>${esc(t('perMonth'))}</td>${compareVariants.map(x => `<td>${esc(monthlyOf(x) ? money(monthlyOf(x)) : '—')}</td>`).join('')}</tr>
+          <tr><td>${esc(t('perMonth'))}</td>${compareVariants.map(x => `<td>${esc(monthlyOf(x) ? moneyExact(monthlyOf(x)) : '—')}</td>`).join('')}</tr>
           <tr><td>${esc(t('save'))}</td>${compareVariants.map(x => `<td>${esc(num(x.old) > num(x.price) && num(x.price) > 0 ? money(num(x.old) - num(x.price)) : '—')}</td>`).join('')}</tr>
           <tr><td>${esc(t('off'))}</td>${compareVariants.map(x => `<td>${discountPct(x) ? discountPct(x) + '%' : '—'}</td>`).join('')}</tr>
           <tr><td>${esc(t('available'))}</td>${compareVariants.map(x => `<td>${isVariantAvailable(p, x) ? '✓' : '✕'}</td>`).join('')}</tr>
@@ -968,7 +972,7 @@ function renderProductModal(p, variantId) {
                 <b class="${isFree ? 'free' : ''}">${esc(isFree ? `${t('free')} · 0 ${currencySymbol()}` : money(x.price))}</b>
                 ${xSave ? `<s>${esc(money(x.old))}</s>` : ''}
                 ${xDisc ? `<small>${esc(t('save'))} ${esc(money(xSave))} (${xDisc}%)</small>` : ''}
-                ${xMonthly ? `<small>${esc(t('monthlyEq', { x: money(xMonthly) }))}</small>` : ''}
+                ${xMonthly ? `<small>${esc(t('monthlyEq', { x: moneyExact(xMonthly) }))}</small>` : ''}
               </span>
             </button>`;
           }).join('')}
@@ -1087,19 +1091,9 @@ function injectSchema() {
         highPrice: String(Math.max(...prices)),
         offerCount: vs.length,
         availability: 'https://schema.org/InStock'
-      },
-      aggregateRating: p.rating ? {
-        '@type': 'AggregateRating', ratingValue: String(p.rating), reviewCount: String(Math.max(1, num(p.sold) || 12))
-      } : undefined
+      }
     };
   });
-  const faqLd = {
-    '@type': 'FAQPage',
-    mainEntity: (state.data.faqs || []).map(f => ({
-      '@type': 'Question', name: pick(f.q),
-      acceptedAnswer: { '@type': 'Answer', text: pick(f.a) }
-    }))
-  };
   const breadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -1107,9 +1101,10 @@ function injectSchema() {
       { '@type': 'ListItem', position: 2, name: state.lang === 'ar' ? 'المنتجات' : 'Products', item: base + '#shop' }
     ]
   };
+  /* FAQPage is emitted statically in index.html so crawlers see it without JS. */
   holder.textContent = JSON.stringify({
     '@context': 'https://schema.org',
-    '@graph': [{ '@type': 'ItemList', itemListElement: productLd.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: p })) }, faqLd, breadcrumb]
+    '@graph': [{ '@type': 'ItemList', itemListElement: productLd.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: p })) }, breadcrumb]
   });
 }
 
