@@ -1,9 +1,9 @@
 /* ==========================================================================
    MaSoub Store — offline-first service worker (zero build)
-   Strategy: precache the app shell, cache-first for same-origin assets,
+   Strategy: precache the app shell, network-first for same-origin assets,
    network-first for navigations with an offline fallback to index.html.
    ========================================================================== */
-const VERSION = 'msb-v2.0.0';
+const VERSION = 'msb-v3.0.0';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 
@@ -13,6 +13,7 @@ const PRECACHE = [
   './admin.html',
   './manifest.json',
   './og-image.svg',
+  './logo-mark.svg',
   './icon-512.png',
   './favicon-48.png',
   './css/base.css',

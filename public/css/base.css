@@ -393,7 +393,9 @@ html.light .site-footer { background: #ececf2; }
 
 /* ---------- Aurora / grain ---------- */
 .aurora-bg {
-  position: fixed; inset: -10%; z-index: -2; pointer-events: none; opacity: .6;
+  /* Vertical bleed only — horizontal bleed made the page wider than the phone
+     and let the whole screen pan left/right. */
+  position: fixed; inset-block: -10%; inset-inline: 0; z-index: -2; pointer-events: none; opacity: .6;
   background:
     radial-gradient(ellipse 620px 420px at 18% 10%, rgba(255, 15, 43, .17), transparent 62%),
     radial-gradient(ellipse 560px 380px at 84% 70%, rgba(242, 193, 78, .11), transparent 62%),
@@ -457,15 +459,18 @@ body.fx-off * { animation-play-state: paused !important; }
   .site-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
   .footer-grid { grid-template-columns: 1fr; gap: 22px; }
   .modal {
+    /* width:auto + left/right:0 avoids the RTL over-constraint that shifted the
+       sheet by the scrollbar width (the "moves left/right" bug). */
     top: auto; bottom: 0; left: 0; right: 0;
-    width: 100%; max-width: 100vw; max-height: 90dvh;
+    width: auto; max-width: 100%; max-height: 90dvh;
     margin: 0; border-radius: 24px 24px 0 0; border-bottom: 0;
     overflow: hidden; display: flex; flex-direction: column;
+    box-sizing: border-box;
     transform: translate(0, 100%);
   }
   .modal.on { transform: translate(0, 0); }
   .modal .modal-close {
-    position: absolute; top: 12px; inset-inline-end: 12px; inset-inline-start: auto;
+    position: absolute; top: 12px; inset-inline-start: 12px; inset-inline-end: auto;
     margin: 0; float: none; z-index: 10;
   }
   .drawer { width: 100%; border-inline-start: 0; }

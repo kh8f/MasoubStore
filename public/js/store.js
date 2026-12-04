@@ -288,9 +288,9 @@ function applyLanguage(lang) {
   if (supportText) supportText.textContent = t('supportText');
   const footerTag = $('#footer-tagline');
   if (footerTag) footerTag.textContent = pick(s.tagline);
-  // Customer count deliberately hidden per merchant request — not all sold
+  // No customer-count claims (merchant request). Show a neutral trust label.
   const proof = $('#proof-text');
-  if (proof) proof.textContent = ''; // "أكثر من 4,800 عميل سعيد" hidden per request
+  if (proof) proof.textContent = t('heroTrust');
   $('#lang-ar')?.classList.toggle('on', state.lang === 'ar');
   $('#lang-en')?.classList.toggle('on', state.lang === 'en');
   $$('[data-set-lang]').forEach(b => b.classList.toggle('on', b.dataset.setLang === state.lang));
@@ -1048,9 +1048,9 @@ function renderReviews() {
   holder.innerHTML = (state.data.reviews || []).map(r => {
     const name = pick(r.name) || 'MaSoub';
     return `<article class="review-card reveal">
-      <div class="spread"><span class="review-stars">${'★'.repeat(Math.max(1, Math.min(5, num(r.rating) || 5)))}</span><span class="verified"><svg class="ic" style="width:.9em;height:.9em"><use href="#i-check2"/></svg>${esc(t('available'))}</span></div>
+      <div class="spread"><span class="review-stars">${'★'.repeat(Math.max(1, Math.min(5, num(r.rating) || 5)))}</span><span class="verified"><svg class="ic" style="width:.9em;height:.9em"><use href="#i-check2"/></svg>${esc(t('verifiedReview'))}</span></div>
       <p>“${esc(pick(r.text))}”</p>
-      <div class="reviewer"><span class="av">${esc(name.slice(0, 1))}</span><div><b>${esc(name)}</b><small>${esc(t('goldWarranty'))}</small></div></div>
+      <div class="reviewer"><span class="av">${esc(name.slice(0, 1))}</span><div><b>${esc(name)}</b><small>${esc(r.date || t('goldWarranty'))}</small></div></div>
     </article>`;
   }).join('');
   initReveal();

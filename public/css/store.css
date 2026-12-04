@@ -28,7 +28,7 @@
 .hero-proof .stars { color: var(--brand-gold); font-size: .9rem; letter-spacing: 1px; }
 .hero-proof small { display: block; color: var(--muted); font-size: .74rem; }
 
-.hero-stage { position: relative; display: grid; place-items: center; min-height: 340px; perspective: 1000px; }
+.hero-stage { position: relative; display: grid; place-items: center; min-height: 340px; perspective: 1000px; overflow: clip; }
 .hero-orb { position: absolute; width: min(430px, 90%); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 54%, rgba(255, 15, 43, .5), rgba(242, 193, 78, .45), transparent 94%); filter: blur(52px); opacity: .42; animation: spin 14s linear infinite; }
 .hero-frame {
   position: relative; width: min(430px, 88%); border-radius: 30px; padding: 1.5px; overflow: hidden;
@@ -45,7 +45,7 @@
 .hero-card-top .tag { font: 700 .66rem var(--font-head); letter-spacing: .2em; color: var(--brand-gold); }
 .hero-card-top .live { display: inline-flex; gap: 6px; align-items: center; font-size: .68rem; color: var(--muted); }
 .hero-logo { width: 100%; margin: 8px auto 14px; max-width: 340px; filter: drop-shadow(0 12px 30px rgba(255, 15, 43, .25)); }
-.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 16px; }
 .hero-stats div { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 13px; padding: 9px 6px; text-align: center; }
 .hero-stats b { display: block; font-family: var(--font-head); font-size: .98rem; color: var(--brand-gold); }
 .hero-stats small { font-size: .64rem; color: var(--muted); }
@@ -420,6 +420,11 @@ html.light .sold-stamp span { background: rgba(255, 255, 255, .9); }
   #product-modal .pd-foot .btn { min-width: 0; }
   #product-modal .qty-control { flex: none; }
   #product-modal .compare-wrap { max-width: 100%; }
+  /* Fit the comparison table to the phone so nothing inside the sheet can be
+     swiped sideways. */
+  #product-modal .compare-table { min-width: 0; width: 100%; font-size: .72rem; }
+  #product-modal .compare-table th,
+  #product-modal .compare-table td { padding: 7px 6px; }
   .support-fab {
     inset-block-end: calc(78px + env(safe-area-inset-bottom)); inset-inline-end: 14px;
     padding: 10px 14px; font-size: .72rem;

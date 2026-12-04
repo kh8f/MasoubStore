@@ -1,10 +1,10 @@
 [build]
-  # Netlify builds/upload from the public/ folder, which mirrors the full site.
-  # This keeps the site working even when the UI build command targets public/index.html.
+  # Zero-build static site. Netlify uploads the complete publish folder.
+  # The optional UI build command rewrites public/index.html, so keep this path.
   publish = "public"
 
 [functions]
-  # لا يحتاج Functions للمشروع هذا (Zero-Build Static)
+  # No serverless functions needed (zero-build static).
 
 [[redirects]]
   from = "/*"
